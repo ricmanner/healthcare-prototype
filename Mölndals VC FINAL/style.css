@@ -1,0 +1,1674 @@
+/* Reset och bas stilar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f8fb;
+  color: #333;
+}
+
+/* Global Button Stilar */
+.button {
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.button:hover {
+  background-color: #20446c;
+  transform: scale(1.05);
+}
+
+/* Header */
+@media (max-width: 787px) {
+  .header-info {
+    background-color: #fff;
+    color: #333;
+    padding: 15px 0;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .header-info span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    text-align: center;
+  }
+}
+
+@media (min-width: 788px) {
+  .header-info {
+    background-color: #fff;
+    color: #333;
+    padding: 15px 0;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .header-info span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+  }
+}
+
+.header-info i {
+  font-size: 18px;
+}
+
+/* Navigation */
+nav {
+  background-color: #fff;
+  padding: 12px 0;
+  border-bottom: 2px solid #007acc;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.logo i {
+  color: #2b5797;
+  font-size: 24px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Responsiv design */
+@media (max-width: 787px) {
+
+  /* Dölj menyn som standard på små skärmar */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    top: 53px;
+    right: 20px;
+    background-color: #fff;
+    padding: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1),
+      4px 0 6px rgba(0, 0, 0, 0.1),
+      -4px 0 6px rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 9px 9px;
+    border-top: 2px solid #007acc;
+  }
+
+  /* Visa menyn när den är öppen */
+  nav ul.active {
+    display: flex;
+  }
+
+  /* Hamburger-knappen */
+  .menu-toggle {
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: #333;
+    background-color: #fff;
+    transition: transform 0.3s ease;
+  }
+
+  .menu-toggle i {
+    transition: transform 0.3s ease;
+  }
+
+  .menu-toggle.active i {
+    transform: rotate(90deg);
+  }
+}
+
+@media (min-width: 788px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+
+/* Hero Sektion */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #e8f1fb;
+  min-height: 400px;
+  max-width: 1700px;
+  margin: 0 auto;
+}
+
+.hero-content {
+  flex: 0 1 auto;
+  padding-right: 20px;
+  text-align: left;
+}
+
+.hero-content h1 {
+  font-size: 50px;
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.hero-content p {
+  font-size: 25px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.hero-content .read-more {
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 20px 40px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.hero-content .buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.hero-content .buttons button {
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 20px 40px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.hero-content button:hover,
+.hero-content .buttons button:hover {
+  background-color: #20446c;
+}
+
+.hero-image {
+  flex: 0 1 40%;
+  text-align: center;
+  /* Centers the content */
+}
+
+/* lade till för länken för att länken inte ska vara ful */
+.hero-image .image-wrapper {
+  display: inline-block;
+  border-bottom: 3px solid #007acc;
+  padding-bottom: 5px;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.hero-image .image-credit {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #2b5797;
+  text-decoration: none;
+}
+
+.hero-image .image-credit:hover {
+  text-decoration: underline;
+}
+
+/* välkommen */
+.welcome {
+  padding: 40px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.welcome h2 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.welcome p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+@media (max-width: 787px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content {
+    padding: 0;
+    flex: 1 1 auto;
+  }
+
+  .hero-image {
+    margin-top: 20px;
+    flex: 1 1 auto;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-content p {
+    font-size: 18px;
+  }
+
+  .hero-content .read-more,
+  .hero-content .buttons button {
+    padding: 15px 30px;
+    font-size: 18px;
+  }
+}
+
+/* Registration Sektion */
+.registration {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.registration h1 {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.registration p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.registration-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-group label {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #333;
+  border-radius: 5px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-group label {
+  font-size: 16px;
+  color: #333;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+.submit-button {
+  grid-column: span 2;
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.submit-button:hover {
+  background-color: #20446c;
+}
+
+.registration-form select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background-color: #fff;
+}
+
+/* Logga in Sektion */
+.login-section {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.login-section h1 {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-group label {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #333;
+  border-radius: 5px;
+}
+
+.bankid-button {
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.bankid-button:hover {
+  background-color: #20446c;
+}
+
+/* Teknisk hjälp ruta */
+.speech-bubble {
+  background-color: #f1f1f1;
+  color: #333;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-top: 30px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 15px solid #f1f1f1;
+}
+
+.speech-bubble p {
+  margin: 0;
+}
+
+.speech-bubble a {
+  color: #2b5797;
+  text-decoration: none;
+}
+
+.speech-bubble a:hover {
+  text-decoration: underline;
+}
+
+/* välkommen Section */
+.welcome-section {
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.welcome-section h1 {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.welcome-section p {
+  font-size: 20px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* Action knappar Grid */
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 40px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.action-button i {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.action-button:hover {
+  background-color: #20446c;
+  transform: scale(1.05);
+}
+
+/* Om oss Sektion */
+.about {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+  background-color: #f5f8fb;
+  border-radius: 10px;
+}
+
+.about h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.about p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Services Sektion */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+.service {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  max-width: 250px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.service:hover {
+  transform: scale(1.05);
+}
+
+.service i {
+  font-size: 40px;
+  color: #2b5797;
+  margin-bottom: 10px;
+}
+
+.service h2 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.service p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* Personal Sektion */
+.personal {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: left;
+}
+
+.personal h1 {
+  font-size: 36px;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.personal p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.department {
+  margin-bottom: 30px;
+  padding: 10px 20px;
+  background-color: #f5f8fb;
+  border-radius: 8px;
+}
+
+.department h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.department ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.department ul li {
+  font-size: 18px;
+  color: #555;
+  margin: 8px 0;
+}
+
+.department ul li strong {
+  color: #2b5797;
+}
+
+/* Footer Sektion */
+.footer {
+  background-color: #2b5797;
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-text {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.footer-link {
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #e8f1fb;
+}
+
+/* Kontakt Sektion */
+.contact {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+  background-color: #f5f8fb;
+  border-radius: 10px;
+}
+
+.contact h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.detail {
+  text-align: center;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.detail i {
+  font-size: 40px;
+  color: #2b5797;
+  margin-bottom: 10px;
+}
+
+.detail h2 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.detail p {
+  font-size: 16px;
+  color: #555;
+  margin: 5px 0;
+}
+
+/* Kontakt Form */
+.contact-form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-form h2 {
+  font-size: 24px;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.contact-form .form-group {
+  margin-bottom: 15px;
+  margin-top: 20px;
+}
+
+.contact-form label {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #333;
+  border-radius: 5px;
+}
+
+.contact-form button {
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.contact-form button:hover {
+  background-color: #20446c;
+}
+
+.contact-form-container h2 {
+  margin-bottom: 10px;
+}
+
+.contact-form-container p {
+  margin-bottom: 20px;
+}
+
+/* FAQ Sektion */
+.faq {
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 0 20px 20px 20px;
+  background-color: #f5f8fb;
+  border-radius: 10px;
+}
+
+.faq h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.faq p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.accordion-item {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #2b5797;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  gap: 10px;
+}
+
+.accordion-button:hover {
+  background-color: #20446c;
+}
+
+.accordion-button i {
+  transition: transform 0.3s ease;
+}
+
+.accordion-button.active i {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 20px;
+  background-color: #f9f9f9;
+}
+
+.accordion-content p {
+  font-size: 16px;
+  color: #333;
+  margin: 15px 0;
+}
+
+/* Victors grejsor */
+#icon-center {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#text-center {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon-large {
+  font-size: 500%;
+  color: #2b5797;
+}
+
+/* overview sida */
+
+@media (max-width: 787px) {
+  .overview {
+    width: 80%;
+    padding: 20px 20px 20px 20px;
+    margin: auto;
+    position: relative;
+    background-color: white;
+    border-radius: 15px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (min-width: 788px) {
+  .overview {
+    width: 50%;
+    padding: 20px 20px 20px 20px;
+    margin: auto;
+    position: relative;
+    background-color: white;
+    border-radius: 15px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.overview-button {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.overview-button button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  background-color: #2b5797;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.overview-button button:hover {
+  background-color: #20446c;
+}
+
+
+.overview-header {
+  font-weight: bolder;
+  text-align: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+
+}
+
+.overview-header i {
+  color: #34b233;
+  font-size: 350%;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+
+.overview-info {
+  background-color: rgba(211, 211, 211, 0.3);
+  color: #333;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.overview-info div {
+  margin: 10px 0 10px 0;
+  position: relative;
+  left: 10px;
+}
+
+/* registreringsbekräftelse */
+
+#registrationStatus {
+  display: none;
+  background-color: #2b5797;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* JOURNAL */
+
+.accordion-headdiv {
+  border-bottom: solid 1px #c6d2de;
+  margin-bottom: 15px;
+  padding: 5px;
+  text-align: left;
+}
+
+.headspan-type {
+  display: inline-block;
+  font-weight: bold;
+  font-size: larger;
+}
+
+.headspan-date {
+  display: inline-block;
+  padding: 10px;
+}
+
+.headdiv-h4 {
+  margin-bottom: 8px;
+  margin-top: 8px;
+}
+
+.headdiv-cont {
+  margin-bottom: 2px;
+}
+
+.accordion-infodiv {
+  margin-bottom: 15px;
+  padding: 5px;
+  text-align: left;
+}
+
+.infodiv-head {
+  font-size: larger;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: large;
+}
+
+.patient-span {
+  margin-right: 6px;
+}
+
+.infodiv-section {
+  margin-bottom: 10px;
+}
+
+.details-span {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.infodiv-cont {
+  margin-left: 10px;
+}
+
+.druginfo {
+  border-bottom: #c6d2de solid 1px;
+  margin-bottom: 8px;
+}
+
+/* VICTORS DIVAR */
+
+.presc-input {
+  display: none;
+}
+
+.presc-input:not(:checked)+.prescription-button {
+  background-color: #2b5797;
+}
+
+.presc-input:checked+.prescription-button {
+  background-color: #1e3c73;
+}
+
+.prescription-link {
+  color: #333;
+  text-decoration: underline;
+  font-weight: bold;
+  transition: color;
+}
+
+.prescription-link:hover{
+  color: #1e3c73;
+}
+
+.prescription-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2%;
+  gap: 20px; 
+}
+
+.prescription-buttons form {
+  display: flex;
+  gap: 20px; 
+}
+
+.presc-input {
+  display: none; 
+}
+
+.prescription-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.presc-input:checked + .prescription-button {
+  background-color: #20446c; 
+}
+
+.prescription-button:hover {
+  background-color: #20446c;
+  transform: scale(1.02);
+}
+
+
+/* symptom sidorna */
+
+.symptom-form {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f5f8fb;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.symptom-form h1 {
+  font-size: 28px;
+  color: #2b5797;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.symptom-form p {
+  text-align: center;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.symptom-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-group div {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.submit-button {
+  background-color: #2b5797;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background-color: #20446c;
+}
+
+/* Table Stil för Practitioner View */
+
+.practitioner-header {
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 0 20px 20px 20px;
+  background-color: #f5f8fb;
+  border-radius: 10px;
+}
+
+.practitioner-header h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.practitioner-header p {
+  font-size: 18px;
+  color: #555;
+}
+
+.table-container {
+  margin: 20px auto;
+  max-width: 90%;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background-color: #2b5797;
+  color: #fff;
+  font-weight: bold;
+  text-align: left;
+  padding: 10px;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f5f8fb;
+}
+
+tbody tr:hover {
+  background-color: #e8f1fb;
+}
+
+td,
+th {
+  border: 1px solid #ddd;
+  padding: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+
+h1 {
+  font-size: 28px;
+  color: #2b5797;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+
+@media (max-width: 768px) {
+  .table-container {
+    padding: 10px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  thead th,
+  td {
+    padding: 6px;
+  }
+}
+
+/* Search Fooorm Styling */
+.search-form {
+  max-width: 600px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.search-form label {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.search-form input {
+  width: 80%;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.search-form .button {
+  background-color: #2b5797;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.search-form .button:hover {
+  background-color: #20446c;
+}
+
+.error-message {
+  color: #ff0000;
+  text-align: center;
+  margin: 10px 0 15px 0;
+}
+
+
+/* CLAES RADIO */
+
+.meetingType input[type="radio"] {
+  display: none;
+}
+
+.meetingType input[type="radio"]:checked+label:before {
+  height: 0.5em;
+  width: 0.5em;
+  border: 0.3em solid #ffffff;
+  background-color: #2b5797;
+}
+
+.meetingType input[type="radio"]:checked+label {
+  background-color: #2b5797;
+  color: #ffffff;
+}
+
+.meetingType label {
+  position: relative;
+  color: #2b5797;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  border: 3px solid #2b5797;
+  padding: 0.25em 0.5em;
+  border-radius: 0.5em;
+  margin: 0.5em;
+}
+
+.meetingType label:before {
+  content: "";
+  height: 0.5em;
+  width: 0.5em;
+  border: 3px solid #2b5797;
+  border-radius: 50%;
+}
+
+/* Förnyelsesidan */
+.pr-section {
+  background-color: #f5f8fb;
+  margin: 40px;
+}
+
+.pr-section table{
+  text-align: center;
+}
+
+.pr-section h1 {
+  color: black;
+  font-size: 36px;
+}
+
+.pr-tr {
+  background-color: #2b5797;
+  border-color: #2b5797;
+}
+
+.pr-tr th {
+  border-color: black;
+  color: #fff;
+}
+
+.pr-tr:hover {
+  background-color: #2b5797;
+}
+
+.pr-header-p {
+  text-align: center;
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.pr-section button[type="submit"] {
+  background-color: #2b5797;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.pr-section button[type="submit"]:hover {
+  background-color: #20446c;
+}
+
+ /* Title Stilaaar */
+ .practitioners h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+
+.practitioners p {
+  font-size: 18px;
+  color: #555;
+}
+
+/* Basic stil för kalender (container) */
+.calendar-container {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Justerar kalendern centralt */
+}
+
+.calendar-container h2 {
+  margin-bottom: 10px;
+  color: #333;
+  /* färg för månad/år */
+}
+
+.calendar {
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  /* Skapar mellanrum under kalendern */
+}
+
+.calendar th {
+  background-color: #2b5797;
+  color: #fff;
+  padding: 8px;
+  text-align: center;
+}
+
+.calendar td {
+  border: 1px solid #ccc;
+  /* En tunn kant runt varje dag */
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  vertical-align: middle;
+  padding: 5px;
+  cursor: pointer;
+  /* Visar att cellen är klickbar */
+}
+
+.calendar .highlighted {
+  background-color: #ffe8b2;
+  /* Markerar vald dag */
+  border: 2px solid #2b5797;
+}
+
+.calendar a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 40px;
+  /* Justerar texten i mitten vertikalt */
+}
+
+.calendar td:hover {
+  background-color: #ffe8b2;
+  /* bakgrund vid hööövring */
+}
+
+/* Basic stil för form element */
+.practitioners select {
+  padding: 8px;
+  margin: 5px 0;
+  font-size: 16px;
+  border-radius: 5px;
+}
+
+.practitioners input[type="submit"] {
+  padding: 8px;
+  margin: 5px 0;
+  font-size: 16px;
+  background-color: #2b5797;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  margin-left: 10px;
+  /* skapar ett gap mellan dropdown och knapp, fult annars */
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.practitioners input[type="submit"]:hover {
+  background-color: #20446c;
+  /* Ändrar färg vid hovring för visuell feedback */
+}
+
+.practitioners label {
+  font-weight: bold;
+}
+
+.practitioners form {
+  margin: 15px 0;
+}
+
+.practitioners {
+  text-align: center;
+  margin: 30px auto;
+  max-width: 600px;
+}
+
+
+.practitioners .success {
+  color: green;
+  font-weight: bold;
+  /* Visar framgångsrik bokning mer tydligt */
+}
+
+.practitioners .error {
+  color: red;
+  font-weight: bold;
+}
+
+.grey {
+  color: #aaa;
+  background-color: #f0f0f0;
+  cursor: default;
+  pointer-events: none;
+}
+/* manageBooking */
+.filter-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.filter-buttons button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  background-color: #2b5797;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filter-buttons button:hover {
+  background-color: #20446c;
+}
+
+.appointment {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.appointment h3 {
+  color: #2b5797;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.appointment p {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.appointment-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.cancel-button,
+.reschedule-button {
+  background-color: #2b5797;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin: 10px;
+}
+
+.cancel-button:hover {
+  background-color: #a83232;
+}
+
+.reschedule-button:hover {
+  background-color: #20446c;
+}
