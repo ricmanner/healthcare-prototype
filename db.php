@@ -1,7 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// Note: session_start() should be called in the main page file before including db.php
 
 // Kontrollera om användarnamn och lösenord finns i sessionen
 if (!isset($_SESSION['personnummer'])) {
