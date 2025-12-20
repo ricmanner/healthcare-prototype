@@ -5,7 +5,6 @@ require 'db.php';
 ?>
 <!DOCTYPE html>
 <html lang="sv">
-    <?php
 
 <head>
     <?php
@@ -25,7 +24,37 @@ renderRegHead('Boka tid hos kurator');
 
 <body>
     <?php
-    $config = include('config.php');
+    renderHeaderAndNav();
+    
+    // Check if ERP system is available
+    $erpAvailable = false;
+    $config = @include('config.php');
+    if ($config) {
+        $baseurl = 'http://193.93.250.83:8080/';
+        $ch = @curl_init($baseurl);
+        if ($ch) {
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 2);
+            @curl_exec($ch);
+            if (curl_errno($ch) == 0) {
+                $erpAvailable = true;
+            }
+            curl_close($ch);
+        }
+    }
+    
+    if (!$erpAvailable) {
+        echo "<div style='max-width: 800px; margin: 50px auto; padding: 30px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; text-align: center;'>";
+        echo "<h2 style='color: #856404; margin-bottom: 20px;'>⚠️ Begränsad funktionalitet</h2>";
+        echo "<p style='font-size: 16px; color: #856404; margin-bottom: 15px;'>Denna sida kräver anslutning till vårdcentralens journalsystem (ERP).</p>";
+        echo "<p style='font-size: 14px; color: #856404;'><strong>Obs:</strong> Detta är en demo-version för portfolio. I produktionsmiljön skulle denna sida hämta kuratorers scheman från det externa journalsystemet via REST API.</p>";
+        echo "<p style='margin-top: 20px;'><a href='mainMenu.php' style='padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;'>Tillbaka till huvudmeny</a></p>";
+        echo "</div>";
+        echo "</body></html>";
+        exit();
+    }
+    
+    // Original ERP code below
     $api_key = $config['api_key'];
     $api_secret = $config['api_secret'];
     $headers = [
@@ -33,14 +62,7 @@ renderRegHead('Boka tid hos kurator');
         'Authorization: token ' . $api_key . ':' . $api_secret
     ];
     $cookiepath = "/tmp/cookies.txt";
-    $tmeout = 3600; // (3600=1hr) 
-
-    $baseurl = 'http://193.93.250.83:8080/';
-
-    //Felhantering - kan tas bort när applikation är färdig
-    ini_set('display_errors', 1);
-    ini_set('display_startup_errors', 1);
-    error_reporting(E_ALL);
+    $tmeout = 3600;
 
     // Nollställa session arrayen
     unset($_SESSION['bookingDetails']);
@@ -58,18 +80,15 @@ renderRegHead('Boka tid hos kurator');
 
     $appointmentType = $_GET['appointmentType'] ?? '';
 
-    // Hämta sjuksköterskor för "Vårdcentral G5", deras namn och "ID" (Till val av sjukskötersk-dropdown)
+    // Hämta sjuksköterskor för "Vårdcentral G5", deras namn och "ID"
     $fields = '["name", "practitioner_name"]';
-    $filters = '[["hospital", "=", "Vårdcentral G5.1"]]'; // Filtrera på sjukhus
+    $filters = '[["hospital", "=", "Vårdcentral G5.1"]]';
     try {
         $ch1 = curl_init($baseurl . 'api/resource/Healthcare%20Practitioner/?fields=' . urlencode($fields) . '&filters=' . urlencode($filters));
         $practitionerResponse = curlExecuteGET($ch1, $headers, $cookiepath, $tmeout);
-        // curlError($practitionerResponse);
     } catch (Exception $e) {
         echo 'Caught exception: ',  $e->getMessage(), "\n";
     }
-
-    renderHeaderAndNav();
     ?>
     <!-- DROPDOWN FÖR VAL AV SJUKSKÖTERSKA -->
     <section class="practitioners">

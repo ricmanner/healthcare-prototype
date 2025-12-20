@@ -1,11 +1,10 @@
 <?php
 session_start();
-require 'db.php'; //Ta bort ifall användaren inte måste vara inloggad
+require 'db.php';
 require 'functions.php';
 ?>
 <!DOCTYPE html>
 <html lang="sv">
-<?php
 
 <head>
     <?php renderRegHead('Boka vaccinering'); ?>
@@ -18,9 +17,37 @@ require 'functions.php';
 
 <body>
     <?php
-    renderHeaderAndNav(); //Tar fram header och nav fält
-
-    $config = include('config.php');
+    renderHeaderAndNav();
+    
+    // Check if ERP system is available
+    $erpAvailable = false;
+    $config = @include('config.php');
+    if ($config) {
+        $baseurl = 'http://193.93.250.83:8080/';
+        $ch = @curl_init($baseurl);
+        if ($ch) {
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 2);
+            @curl_exec($ch);
+            if (curl_errno($ch) == 0) {
+                $erpAvailable = true;
+            }
+            curl_close($ch);
+        }
+    }
+    
+    if (!$erpAvailable) {
+        echo "<div style='max-width: 800px; margin: 50px auto; padding: 30px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; text-align: center;'>";
+        echo "<h2 style='color: #856404; margin-bottom: 20px;'>⚠️ Begränsad funktionalitet</h2>";
+        echo "<p style='font-size: 16px; color: #856404; margin-bottom: 15px;'>Denna sida kräver anslutning till vårdcentralens journalsystem (ERP).</p>";
+        echo "<p style='font-size: 14px; color: #856404;'><strong>Obs:</strong> Detta är en demo-version för portfolio. I produktionsmiljön skulle denna sida hämta tillgängliga vacciner och bokningsbara tider från det externa journalsystemet via REST API.</p>";
+        echo "<p style='margin-top: 20px;'><a href='mainMenu.php' style='padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;'>Tillbaka till huvudmeny</a></p>";
+        echo "</div>";
+        echo "</body></html>";
+        exit();
+    }
+    
+    // Original ERP code
     $api_key = $config['api_key'];
     $api_secret = $config['api_secret'];
     $headers = [
@@ -28,19 +55,11 @@ require 'functions.php';
         'Authorization: token ' . $api_key . ':' . $api_secret
     ];
     $cookiepath = "/tmp/cookies.txt";
-    $tmeout = 3600; // (3600=1hr) 
-    $baseurl = 'http://193.93.250.83:8080/';
-
-    //Felhantering - Kan tas bort efter komplett projekt.
-    ini_set('display_errors', 1);
-    ini_set('display_startup_errors', 1);
-    error_reporting(E_ALL);
+    $tmeout = 3600;
 
     // Nollställa session arrayen
     unset($_SESSION['bookingDetails']);
 
-
-    //URL För encounter-data
     //Hämtar alla vaccin
     $patientName = $firstName . " " . $lastName . " " . "(G5)";
     $filters = [["medication_class", "=", "Vaccin (G5)"]];
