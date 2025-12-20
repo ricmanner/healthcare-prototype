@@ -1,9 +1,11 @@
+<?php
+session_start();
+require 'functions.php';
+?>
 <!DOCTYPE html>
 <html lang="sv">
     
 <?php
-session_start();
-require 'functions.php';
 
 echo "<head>";
 renderRegHead('Om oss');
