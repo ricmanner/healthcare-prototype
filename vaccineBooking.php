@@ -1,9 +1,11 @@
-<!DOCTYPE html>
-<html lang="sv">
 <?php
+session_start();
 require 'db.php'; //Ta bort ifall användaren inte måste vara inloggad
 require 'functions.php';
 ?>
+<!DOCTYPE html>
+<html lang="sv">
+<?php
 
 <head>
     <?php renderRegHead('Boka vaccinering'); ?>

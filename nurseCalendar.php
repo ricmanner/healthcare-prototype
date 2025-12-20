@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="sv">
 
@@ -26,8 +29,6 @@
 <body>
     <?php
     //Konfiguration för sessions, funktioner, API-anslutning
-    require 'functions.php';
-    require 'db.php';
 
     $config = include('config.php');
     $api_key = $config['api_key'];

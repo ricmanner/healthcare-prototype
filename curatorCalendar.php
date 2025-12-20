@@ -1,9 +1,11 @@
+<?php
+session_start();
+require 'functions.php';
+require 'db.php';
+?>
 <!DOCTYPE html>
 <html lang="sv">
     <?php
-    require 'functions.php';
-    require 'db.php';
-?>
 
 <head>
     <?php

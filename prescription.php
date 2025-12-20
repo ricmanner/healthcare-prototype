@@ -1,9 +1,12 @@
+<?php
+session_start();
+require 'db.php';
+require 'functions.php';
+?>
 <!DOCTYPE html>
 <html lang="sv">
 
 <?php
-require 'db.php';
-require 'functions.php';
 
 echo "<head>";
 renderRegHead('Recept');
