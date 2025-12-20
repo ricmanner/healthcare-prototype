@@ -1,12 +1,16 @@
-<!DOCTYPE html>
-<html lang="sv">
-
 <?php
+session_start();
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 if (!isset($_POST['pnr'])) {
     header("Location: frontPage.php");
     exit();
 }
 ?>
+<!DOCTYPE html>
+<html lang="sv">
 
 <head>
     <meta charset="UTF-8">
@@ -37,10 +41,6 @@ if (!isset($_POST['pnr'])) {
 </html>
 
 <?php
-session_start();
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 
 // JSON-baserad databashantering
 class JsonDB {
