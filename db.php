@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Kontrollera om användarnamn och lösenord finns i sessionen
 if (!isset($_SESSION['personnummer'])) {
