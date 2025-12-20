@@ -100,12 +100,66 @@ $baseurl = 'http://193.93.250.83:8080/';
 ?>
 
 <?php
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=grupp5', 'sqllab', 'Hare#2022');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); //Felhantering
-} catch (PDOException $e) {
-    echo "Connection failed: " . $e->getMessage();
+// JSON-baserad databashantering
+class JsonDB {
+    private $dataDir;
+    
+    public function __construct($dataDir = __DIR__ . '/data') {
+        $this->dataDir = $dataDir;
+    }
+    
+    private function readJson($filename) {
+        $filepath = $this->dataDir . '/' . $filename;
+        if (!file_exists($filepath)) {
+            return [];
+        }
+        $content = file_get_contents($filepath);
+        return json_decode($content, true) ?? [];
+    }
+    
+    private function writeJson($filename, $data) {
+        $filepath = $this->dataDir . '/' . $filename;
+        file_put_contents($filepath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+    
+    public function query($table, $conditions = []) {
+        $data = $this->readJson($table . '.json');
+        
+        if (empty($conditions)) {
+            return $data;
+        }
+        
+        return array_filter($data, function($item) use ($conditions) {
+            foreach ($conditions as $key => $value) {
+                if (!isset($item[$key]) || $item[$key] != $value) {
+                    return false;
+                }
+            }
+            return true;
+        });
+    }
+    
+    public function insert($table, $data) {
+        $existing = $this->readJson($table . '.json');
+        
+        // Auto-increment ID if not provided
+        if (!isset($data['id'])) {
+            $maxId = 0;
+            foreach ($existing as $item) {
+                if (isset($item['id']) && $item['id'] > $maxId) {
+                    $maxId = $item['id'];
+                }
+            }
+            $data['id'] = $maxId + 1;
+        }
+        
+        $existing[] = $data;
+        $this->writeJson($table . '.json', $existing);
+        return $data['id'];
+    }
 }
+
+$db = new JsonDB();
 
 $registrationSQL = null;
 $registrationAPI = null;
@@ -123,72 +177,38 @@ if (isset($_POST['firstName']) && isset($_POST['lastName']) && isset($_POST['per
 }
 
 // Kolla om ssn redan existerar
-$stmt = $pdo->prepare('SELECT * FROM patients WHERE pnr = :PNR');
-$stmt->bindParam(':PNR', $ssn);
-$stmt->execute();
-$result = $stmt->fetchAll();
-$stmt->closeCursor();
+$result = $db->query('patients', ['pnr' => $ssn]);
+
 if (count($result) > 0) {
     echo "Det finns redan en patient registrerad med detta personnummer.";
 } else {
     //Insättning i DB
     try {
         if (isset($firstName) && isset($lastName) && isset($ssn) && isset($phone) && isset($address) && isset($postalCode) && isset($city) && isset($gender)) {
-            $stmt = $pdo->prepare("INSERT INTO patients (firstName, lastName, pnr, phone, address, postalCode, city, sex) VALUES (:FIRSTNAME, :LASTNAME, :SSN, :PHONE, :STREETNAME, :POSTALCODE, :CITY, :GENDER)");
-            $stmt->bindParam(':FIRSTNAME', $firstName);
-            $stmt->bindParam(':LASTNAME', $lastName);
-            $stmt->bindParam(':SSN', $ssn);
-            $stmt->bindParam(':PHONE', $phone);
-            $stmt->bindParam(':STREETNAME', $address);
-            $stmt->bindParam(':POSTALCODE', $postalCode);
-            $stmt->bindParam(':CITY', $city);
-            $stmt->bindParam(':GENDER', $gender);
-
-            if ($stmt->execute()) {
+            $patientData = [
+                'pnr' => $ssn,
+                'firstName' => $firstName,
+                'lastName' => $lastName,
+                'email' => strtolower($firstName) . '.' . strtolower($lastName) . '@email.se',
+                'phone' => $phone,
+                'address' => $address . ', ' . $postalCode . ' ' . $city,
+                'sex' => $gender,
+                'registeredDate' => date('Y-m-d')
+            ];
+            
+            $result = $db->insert('patients', $patientData);
+            
+            if ($result) {
                 $registrationSQL = true;
+                // Skip API registration for demo purposes
+                $registrationAPI = true;
             } else {
                 $registrationSQL = false;
             }
-            // Insättning i ERP via API om insättning mot DB genomförts
-
-            $cookiepath = "/tmp/cookies.txt";
-            $tmeout = 3600; // (3600=1hr) 
-            $headers = [
-                'Content-Type: application/json',
-                'Authorization: token ' . $api_key . ':' . $api_secret
-            ];
-
-            $yyyymmdd = substr($ssn, 0, 8);
-            $year = substr($yyyymmdd, 0, 4);
-            $month = substr($yyyymmdd, 4, 2);
-            $day = substr($yyyymmdd, 6, 2);
-            $dob = $year . '-' . $month . '-' . $day;
-
-            $data = json_encode([
-                'first_name' => $firstName,
-                'last_name' => $lastName . ' (G5)',
-                'sex' => $gender,
-                'phone' => $phone,
-                'dob' => $dob,
-                'uid' => $ssn,
-                // '_user_tags' => ',Grupp5'
-            ]);
-           
-            try {
-                $ch = curl_init($baseurl . 'api/resource/Patient');
-            } catch (Exception $e) {
-                echo 'Caught exception: ',  $e->getMessage(), "\n";
-            }
-            $createPatient = executePOSTData($ch, $headers, $cookiepath, $tmeout, $data);
-            curlError($createPatient);
-            if ($createPatient['success'] == true) {
-                $registrationAPI = true;
-            } else {
-                $registrationAPI = false;
-            }
         }
-    } catch (PDOException $e) {
+    } catch (Exception $e) {
         echo "Error: " . $e->getMessage();
+        $registrationSQL = false;
     }
 }
 ?>

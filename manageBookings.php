@@ -63,7 +63,7 @@ require 'functions.php';
     curl_setopt($ch, CURLOPT_COOKIEFILE, $cookiepath);
     $response = curl_exec($ch);
     $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    // curl_close($ch); // Deprecated in PHP 8.5
 
     if ($http_code != 200) {
         echo "<p>Fel vid hämtning av bokningar. HTTP-kod: $http_code</p>";
@@ -86,7 +86,7 @@ require 'functions.php';
             curl_setopt($chDetails, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($chDetails, CURLOPT_COOKIEFILE, $cookiepath);
             $detailsResponse = curl_exec($chDetails);
-            curl_close($chDetails);
+            // curl_close($chDetails); // Deprecated in PHP 8.5
 
             $detailsData = json_decode($detailsResponse, true);
             $practitioner_name = $detailsData['data']['practitioner_name'] ?? $appointment['practitioner'];
@@ -222,7 +222,7 @@ require 'functions.php';
         if (curl_errno($ch)) {
             return 'Inloggning misslyckades: ' . curl_error($ch);
         }
-        curl_close($ch);
+        // curl_close($ch); // Deprecated in PHP 8.5
 
         $loginResponse = json_decode($response, true);
         if (!isset($loginResponse['message']) || strtolower($loginResponse['message']) !== 'logged in') {
@@ -240,7 +240,7 @@ require 'functions.php';
             return 'Fel vid borttagning: ' . curl_error($ch);
         }
 
-        curl_close($ch);
+        // curl_close($ch); // Deprecated in PHP 8.5
 
         $deleteResponse = json_decode($response, true);
         return isset($deleteResponse['data']) && strtolower($deleteResponse['data']) === 'ok' ? null : 'Avbokning misslyckades.';

@@ -1,0 +1,32 @@
+[
+  {
+    "pracPnr": "197503121111",
+    "pracFirstName": "Dr. Lars",
+    "pracLastName": "Larsson",
+    "pracEmail": "lars.larsson@molndalsvc.se",
+    "pracPhone": "0317001234",
+    "pracRole": "Läkare",
+    "pracSpecialization": "Allmänmedicin",
+    "pracHireDate": "2015-08-01"
+  },
+  {
+    "pracPnr": "198205252222",
+    "pracFirstName": "Sofia",
+    "pracLastName": "Nilsson",
+    "pracEmail": "sofia.nilsson@molndalsvc.se",
+    "pracPhone": "0317001235",
+    "pracRole": "Sjuksköterska",
+    "pracSpecialization": "Distriktssköterska",
+    "pracHireDate": "2018-03-15"
+  },
+  {
+    "pracPnr": "198809103333",
+    "pracFirstName": "Johan",
+    "pracLastName": "Johansson",
+    "pracEmail": "johan.johansson@molndalsvc.se",
+    "pracPhone": "0317001236",
+    "pracRole": "Kurator",
+    "pracSpecialization": "KBT",
+    "pracHireDate": "2020-01-10"
+  }
+]

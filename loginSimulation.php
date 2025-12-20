@@ -42,22 +42,48 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Databas setup
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=grupp5', 'sqllab', 'Hare#2022');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); // Felhantering
-} catch (PDOException $e) {
-    echo "Connection failed: " . $e->getMessage();
+// JSON-baserad databashantering
+class JsonDB {
+    private $dataDir;
+    
+    public function __construct($dataDir = __DIR__ . '/data') {
+        $this->dataDir = $dataDir;
+    }
+    
+    private function readJson($filename) {
+        $filepath = $this->dataDir . '/' . $filename;
+        if (!file_exists($filepath)) {
+            return [];
+        }
+        $content = file_get_contents($filepath);
+        return json_decode($content, true) ?? [];
+    }
+    
+    public function query($table, $conditions = []) {
+        $data = $this->readJson($table . '.json');
+        
+        if (empty($conditions)) {
+            return $data;
+        }
+        
+        return array_filter($data, function($item) use ($conditions) {
+            foreach ($conditions as $key => $value) {
+                if (!isset($item[$key]) || $item[$key] != $value) {
+                    return false;
+                }
+            }
+            return true;
+        });
+    }
 }
+
+$db = new JsonDB();
 
 // hämta pnr från formuläret
 $personalNumber = $_POST['pnr'];
 
 // Kontrollera om PNR finns i patients-tabellen
-$stmt = $pdo->prepare('SELECT * FROM patients WHERE pnr = :PNR');
-$stmt->bindParam(':PNR', $personalNumber);
-$stmt->execute();
-$patientResult = $stmt->fetchAll();
+$patientResult = $db->query('patients', ['pnr' => $personalNumber]);
 
 if (count($patientResult) > 0) {
     // Pnr hittad i patients-tabellen
@@ -72,10 +98,7 @@ if (count($patientResult) > 0) {
     echo "<script>setTimeout(function(){ location.href='mainMenu.php' }, 1500);</script>";
 } else {
     // Kontrollera om PNR finns i practitioner-tabellen
-    $stmt = $pdo->prepare('SELECT * FROM practitioner WHERE pracPnr = :PNR');
-    $stmt->bindParam(':PNR', $personalNumber);
-    $stmt->execute();
-    $practitionerResult = $stmt->fetchAll();
+    $practitionerResult = $db->query('practitioner', ['pracPnr' => $personalNumber]);
 
     if (count($practitionerResult) > 0) {
         // Pnr hittad i practitioner-tabellen
@@ -94,6 +117,4 @@ if (count($patientResult) > 0) {
         echo "<script>setTimeout(function(){ location.href='loginForm.php' }, 1500);</script>";
     }
 }
-
-$stmt->closeCursor();
 ?>

@@ -1,0 +1,32 @@
+[
+    {
+        "pnr": "199001011234",
+        "firstName": "Anna",
+        "lastName": "Andersson",
+        "email": "anna.andersson@email.se",
+        "phone": "0701234567",
+        "address": "Storgatan 1, 421 30 Mölndal",
+        "sex": "Female",
+        "registeredDate": "2023-01-15"
+    },
+    {
+        "pnr": "198506155678",
+        "firstName": "Erik",
+        "lastName": "Eriksson",
+        "email": "erik.eriksson@email.se",
+        "phone": "0709876543",
+        "address": "Kungsgatan 45, 421 31 Mölndal",
+        "sex": "Male",
+        "registeredDate": "2023-03-20"
+    },
+    {
+        "pnr": "199508209101",
+        "firstName": "Maria",
+        "lastName": "Svensson",
+        "email": "maria.svensson@email.se",
+        "phone": "0705551234",
+        "address": "Drottninggatan 12, 421 32 Mölndal",
+        "sex": "Female",
+        "registeredDate": "2023-06-10"
+    }
+]

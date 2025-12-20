@@ -216,7 +216,7 @@ function curlExecuteGET($ch, $headers, $cookiepath, $tmeout)
     $response = json_decode($response, true);
     $error_no = curl_errno($ch);
     $error = curl_error($ch);
-    curl_close($ch);
+    // curl_close($ch); // Deprecated in PHP 8.5
 
     if (!empty($error_no)) {
         return [
@@ -247,7 +247,7 @@ function executePOSTData($ch, $headers, $cookiepath, $tmeout, $postField)
     $response = json_decode($response, true);
     $error_no = curl_errno($ch);
     $error = curl_error($ch);
-    curl_close($ch);
+    // curl_close($ch); // Deprecated in PHP 8.5
 
     if (!empty($error_no)) {
         return [

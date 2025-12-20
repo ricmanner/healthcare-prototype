@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "patientPnr": "199508209101",
+    "symptoms": "Stress och ångest relaterat till arbete",
+    "sessionType": "KBT samtal",
+    "notes": "Första samtalet, patienten är motiverad för behandling",
+    "recordedDate": "2025-12-15",
+    "recordedBy": "Johan Johansson"
+  }
+]

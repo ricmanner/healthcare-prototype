@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "patientPnr": "199001011234",
+    "symptoms": "Huvudvärk och trötthet sedan 3 dagar",
+    "temperature": "37.5",
+    "bloodPressure": "120/80",
+    "notes": "Ingen feber, patienten mår överlag bra",
+    "recordedDate": "2025-12-18",
+    "recordedBy": "Sofia Nilsson"
+  }
+]

@@ -17,21 +17,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     try {
         // hämta nurseSymptoms tabell
-        $stmtNurse = $pdo->prepare("SELECT * FROM nurseSymptoms WHERE patientPnr = :personnummer");
-        $stmtNurse->bindParam(':personnummer', $personnummer, PDO::PARAM_STR);
-        $stmtNurse->execute();
-        $resultsNurse = $stmtNurse->fetchAll(PDO::FETCH_ASSOC);
+        $resultsNurse = $db->query('nurseSymptoms', ['patientPnr' => $personnummer]);
 
         // hämta curatorSymptoms tabell
-        $stmtCurator = $pdo->prepare("SELECT * FROM curatorSymptoms WHERE patientPnr = :personnummer");
-        $stmtCurator->bindParam(':personnummer', $personnummer, PDO::PARAM_STR);
-        $stmtCurator->execute();
-        $resultsCurator = $stmtCurator->fetchAll(PDO::FETCH_ASSOC);
+        $resultsCurator = $db->query('curatorSymptoms', ['patientPnr' => $personnummer]);
 
         if (empty($resultsNurse) && empty($resultsCurator)) {
             $error_message = "Ingen data hittades för personnummer: $personnummer";
         }
-    } catch (PDOException $e) {
+    } catch (Exception $e) {
         $error_message = "Ett fel inträffade vid hämtning av data: " . $e->getMessage();
     }
 }

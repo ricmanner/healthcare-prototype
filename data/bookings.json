@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "patientPnr": "199001011234",
+    "practitionerPnr": "197503121111",
+    "practitionerName": "Dr. Lars Larsson",
+    "bookingDate": "2025-12-23",
+    "bookingTime": "10:00",
+    "bookingType": "Läkarbesök",
+    "status": "Bokad",
+    "notes": "Årskontroll"
+  },
+  {
+    "id": 2,
+    "patientPnr": "198506155678",
+    "practitionerPnr": "198205252222",
+    "practitionerName": "Sofia Nilsson",
+    "bookingDate": "2025-12-27",
+    "bookingTime": "14:30",
+    "bookingType": "Vaccination",
+    "status": "Bokad",
+    "notes": "Influensavaccin"
+  },
+  {
+    "id": 3,
+    "patientPnr": "199001011234",
+    "practitionerPnr": "198205252222",
+    "practitionerName": "Sofia Nilsson",
+    "bookingDate": "2025-12-20",
+    "bookingTime": "09:00",
+    "bookingType": "Blodprov",
+    "status": "Genomförd",
+    "notes": "Rutinprov"
+  }
+]

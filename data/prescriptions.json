@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "patientPnr": "199001011234",
+    "practitionerPnr": "197503121111",
+    "practitionerName": "Dr. Lars Larsson",
+    "medicationName": "Alvedon",
+    "dosage": "1-1-1",
+    "period": "14days",
+    "prescribedDate": "2025-12-01",
+    "expiryDate": "2026-12-01",
+    "status": "Aktiv",
+    "instructions": "Vid behov mot smärta och feber"
+  },
+  {
+    "id": 2,
+    "patientPnr": "198506155678",
+    "practitionerPnr": "197503121111",
+    "practitionerName": "Dr. Lars Larsson",
+    "medicationName": "Losec",
+    "dosage": "Once Daily",
+    "period": "3months",
+    "prescribedDate": "2025-11-15",
+    "expiryDate": "2026-11-15",
+    "status": "Aktiv",
+    "instructions": "Tas på morgonen före frukost"
+  }
+]
